@@ -67,6 +67,7 @@ DonanaAcousticModel/
 ├── Models/         # Trained neural network models
 ├── Notebooks/      # Jupyter notebooks and examples
 ├── Testing/        # Audio inference and evaluation scripts
+├── Training/       # Training scripts
 ├── util/           # Supporting utilities
 │
 ├── requirements    # Python dependencies
@@ -239,3 +240,11 @@ These improvements make AVISNet particularly suitable for autonomous passive aco
 The models were developed using bird vocalizations collected from [Xeno-Canto](https://xeno-canto.org/) and [iNaturalist Sounds](https://proceedings.neurips.cc/paper_files/paper/2024/hash/ef3713b8d72266e803f9346088fed92d-Abstract-Datasets_and_Benchmarks_Track.html). These recordings were pre-segmented using BirdNET, to obtain 3-second segments ready for training:
 
 <img src="Data/pre-processing.png" width="600">
+
+## Training
+
+Training scripts are provided to train AVISNet models and extend their classification capabilities to rare species.
+
+- `train_distill.py`: TensorFlow training script based on knowledge distillation. Set `alpha=1` to train the network directly without distillation.
+- `few_shot_learning.py`: script for incorporating rare species using a prototype-based few-shot learning approach.
+- `few_shot_add_tfdone.py`: script for incorporating rare species using weight imprinting.
